@@ -1,13 +1,14 @@
 /*
- * VS Code Markdown 미리보기 스타일
- * 사용: 사용자 설정 "markdown.styles": ["https://cdn.jsdelivr.net/gh/<계정>/vscode-markdown-css@main/markdown.css"]
- * 미리보기 본문은 body.vscode-body 이며, 테마에 따라 vscode-light / vscode-dark / vscode-high-contrast 클래스가 붙는다.
+ * VS Code Markdown 미리보기 스타일 (항상 라이트)
+ * 사용: 사용자 설정 "markdown.styles": ["https://cdn.jsdelivr.net/gh/sunkim00/vscode-markdown-css@main/markdown.css"]
+ * - VS Code 테마(라이트/다크/고대비)와 상관없이 라이트 색상으로 표시한다.
+ * - 글꼴은 지정하지 않는다: VS Code 기본값(markdown.preview.fontFamily, 코드는 editor.fontFamily)을 따른다.
+ * - 테마 클래스(.vscode-dark 등)가 붙은 기본 규칙을 이기도록 body.vscode-body 선택자를 쓴다.
  */
 
-@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
-
-/* ---------- 색상 변수 ---------- */
-body {
+/* ---------- 색상 ---------- */
+html,
+body.vscode-body {
   --fg: #1f2328;
   --fg-muted: #59636e;
   --bg: #ffffff;
@@ -16,25 +17,14 @@ body {
   --accent: #0969da;
   --mark: #fff8c5;
   --quote-bar: #8fb3e8;
-}
-body.vscode-dark {
-  --fg: #e6edf3;
-  --fg-muted: #9198a1;
-  --bg: #0d1117;
-  --bg-soft: #161b22;
-  --border: #3d444d;
-  --accent: #4493f8;
-  --mark: #5c4b00;
-  --quote-bar: #3b6bb3;
+  background: #ffffff;
+  color-scheme: light;
 }
 
 /* ---------- 본문 ---------- */
-body {
-  font-family: "Pretendard Variable", Pretendard, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
-  font-size: 15px;
+body.vscode-body {
   line-height: 1.75;
   color: var(--fg);
-  background: var(--bg);
   max-width: 960px;
   margin: 0 auto;
   padding: 24px 32px 64px;
@@ -43,37 +33,51 @@ body {
 }
 
 /* ---------- 제목 ---------- */
-h1, h2, h3, h4, h5, h6 {
+body.vscode-body h1,
+body.vscode-body h2,
+body.vscode-body h3,
+body.vscode-body h4,
+body.vscode-body h5,
+body.vscode-body h6 {
   font-weight: 700;
   line-height: 1.35;
   margin: 1.8em 0 0.6em;
   color: var(--fg);
 }
-h1 { font-size: 1.9em; padding-bottom: 0.3em; border-bottom: 2px solid var(--border); }
-h2 { font-size: 1.5em; padding-bottom: 0.25em; border-bottom: 1px solid var(--border); }
-h3 { font-size: 1.25em; }
-h4 { font-size: 1.1em; }
-h5, h6 { font-size: 1em; color: var(--fg-muted); }
-body > h1:first-child, body > h2:first-child { margin-top: 0.4em; }
+body.vscode-body h1 { font-size: 1.9em; padding-bottom: 0.3em; border-bottom: 2px solid var(--border); }
+body.vscode-body h2 { font-size: 1.5em; padding-bottom: 0.25em; border-bottom: 1px solid var(--border); }
+body.vscode-body h3 { font-size: 1.25em; }
+body.vscode-body h4 { font-size: 1.1em; }
+body.vscode-body h5,
+body.vscode-body h6 { font-size: 1em; color: var(--fg-muted); }
+body.vscode-body > h1:first-child,
+body.vscode-body > h2:first-child { margin-top: 0.4em; }
 
 /* ---------- 문단·링크·목록 ---------- */
-p, ul, ol, blockquote, table, pre { margin: 0 0 1em; }
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
-ul, ol { padding-left: 1.6em; }
-li + li { margin-top: 0.2em; }
-li > ul, li > ol { margin: 0.2em 0 0; }
-strong { font-weight: 700; }
-mark { background: var(--mark); color: inherit; padding: 0 2px; }
-hr { border: 0; border-top: 1px solid var(--border); margin: 2em 0; }
-img { max-width: 100%; }
+body.vscode-body p,
+body.vscode-body ul,
+body.vscode-body ol,
+body.vscode-body blockquote,
+body.vscode-body table,
+body.vscode-body pre { margin: 0 0 1em; }
+body.vscode-body a { color: var(--accent); text-decoration: none; }
+body.vscode-body a:hover { color: var(--accent); text-decoration: underline; }
+body.vscode-body ul,
+body.vscode-body ol { padding-left: 1.6em; }
+body.vscode-body li + li { margin-top: 0.2em; }
+body.vscode-body li > ul,
+body.vscode-body li > ol { margin: 0.2em 0 0; }
+body.vscode-body strong { font-weight: 700; }
+body.vscode-body mark { background: var(--mark); color: inherit; padding: 0 2px; }
+body.vscode-body hr { border: 0; border-top: 1px solid var(--border); margin: 2em 0; }
+body.vscode-body img { max-width: 100%; }
 
 /* 체크박스 목록 */
-.task-list-item { list-style: none; }
-.task-list-item input[type="checkbox"] { margin: 0 0.4em 0 -1.4em; vertical-align: middle; }
+body.vscode-body .task-list-item { list-style: none; }
+body.vscode-body .task-list-item input[type="checkbox"] { margin: 0 0.4em 0 -1.4em; vertical-align: middle; }
 
 /* ---------- 인용 ---------- */
-blockquote {
+body.vscode-body blockquote {
   margin-left: 0;
   padding: 0.6em 1em;
   border-left: 4px solid var(--quote-bar);
@@ -81,20 +85,18 @@ blockquote {
   color: var(--fg-muted);
   border-radius: 0 6px 6px 0;
 }
-blockquote > :last-child { margin-bottom: 0; }
+body.vscode-body blockquote > :last-child { margin-bottom: 0; }
 
 /* ---------- 코드 ---------- */
-code, pre, kbd {
-  font-family: "D2Coding", "Cascadia Code", Consolas, monospace;
-  font-size: 0.9em;
-}
-:not(pre) > code {
+body.vscode-body :not(pre) > code {
+  color: var(--fg);
   background: var(--bg-soft);
   border: 1px solid var(--border);
   border-radius: 4px;
   padding: 0.1em 0.35em;
 }
-pre {
+body.vscode-body pre {
+  color: var(--fg);
   background: var(--bg-soft);
   border: 1px solid var(--border);
   border-radius: 6px;
@@ -102,8 +104,9 @@ pre {
   overflow-x: auto;
   line-height: 1.5;
 }
-pre > code { background: none; border: 0; padding: 0; }
-kbd {
+body.vscode-body pre > code { color: inherit; background: none; border: 0; padding: 0; }
+body.vscode-body kbd {
+  color: var(--fg);
   border: 1px solid var(--border);
   border-bottom-width: 2px;
   border-radius: 4px;
@@ -111,8 +114,45 @@ kbd {
   background: var(--bg-soft);
 }
 
+/* 구문 강조: 다크 테마에서도 라이트 배경에 맞는 색 (GitHub Light 계열) */
+body.vscode-body .hljs { color: var(--fg); background: transparent; }
+body.vscode-body .hljs-comment,
+body.vscode-body .hljs-quote { color: #6e7781; font-style: italic; }
+body.vscode-body .hljs-keyword,
+body.vscode-body .hljs-selector-tag,
+body.vscode-body .hljs-type,
+body.vscode-body .hljs-doctag,
+body.vscode-body .hljs-meta .hljs-keyword { color: #cf222e; }
+body.vscode-body .hljs-string,
+body.vscode-body .hljs-regexp,
+body.vscode-body .hljs-meta .hljs-string { color: #0a3069; }
+body.vscode-body .hljs-number,
+body.vscode-body .hljs-literal,
+body.vscode-body .hljs-variable,
+body.vscode-body .hljs-template-variable,
+body.vscode-body .hljs-attr,
+body.vscode-body .hljs-attribute,
+body.vscode-body .hljs-selector-attr,
+body.vscode-body .hljs-selector-class,
+body.vscode-body .hljs-selector-id,
+body.vscode-body .hljs-operator { color: #0550ae; }
+body.vscode-body .hljs-title,
+body.vscode-body .hljs-title.function_,
+body.vscode-body .hljs-section { color: #8250df; }
+body.vscode-body .hljs-title.class_,
+body.vscode-body .hljs-built_in,
+body.vscode-body .hljs-symbol { color: #953800; }
+body.vscode-body .hljs-name,
+body.vscode-body .hljs-tag,
+body.vscode-body .hljs-selector-pseudo { color: #116329; }
+body.vscode-body .hljs-meta { color: #57606a; }
+body.vscode-body .hljs-addition { color: #116329; background: #dafbe1; }
+body.vscode-body .hljs-deletion { color: #82071e; background: #ffebe9; }
+body.vscode-body .hljs-emphasis { font-style: italic; }
+body.vscode-body .hljs-strong { font-weight: 700; }
+
 /* ---------- 표 ---------- */
-table {
+body.vscode-body table {
   border-collapse: collapse;
   display: block;
   width: max-content;
@@ -120,18 +160,17 @@ table {
   overflow-x: auto;
   font-size: 0.93em;
 }
-th, td {
+body.vscode-body th,
+body.vscode-body td {
   border: 1px solid var(--border);
   padding: 6px 12px;
   vertical-align: top;
 }
-th {
+body.vscode-body th {
+  color: var(--fg);
   background: var(--bg-soft);
   font-weight: 700;
   text-align: left;
 }
-tbody tr:nth-child(even) { background: color-mix(in srgb, var(--bg-soft) 60%, transparent); }
-tbody tr:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
-
-/* ---------- 고대비 테마는 VS Code 기본값을 따름 ---------- */
-body.vscode-high-contrast { --bg: transparent; }
+body.vscode-body tbody tr:nth-child(even) { background: #fafbfc; }
+body.vscode-body tbody tr:hover { background: #eef4fc; }
