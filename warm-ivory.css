@@ -153,7 +153,11 @@ body.vscode-body .hljs-strong { font-weight: 700; }
 
 /* ---------- 표 ---------- */
 body.vscode-body table {
-  width: 100%;
+  /* 내용 폭에 맞추고, 창보다 넓으면 표 안에서 가로 스크롤 */
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
   border-collapse: collapse;
   margin: 0 0 10px;
 }
