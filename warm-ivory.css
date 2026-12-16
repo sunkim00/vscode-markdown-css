@@ -88,12 +88,18 @@ body.vscode-body blockquote > :last-child { margin-bottom: 0; }
 
 /* ---------- 코드 ---------- */
 body.vscode-body :not(pre) > code {
-  color: var(--fg);
-  background: var(--bg-soft);
-  border: 1px solid var(--border);
+  color: #a13f22;
+  background: #ece8dc;
+  border: 1px solid #ddd7c7;
   border-radius: 4px;
-  padding: 0.1em 0.35em;
+  padding: 0.12em 0.4em;
+  font-size: 0.88em;
+  line-height: 1.4;
 }
+body.vscode-body a > code { color: var(--accent); }
+body.vscode-body h1 > code,
+body.vscode-body h2 > code,
+body.vscode-body h3 > code { font-size: 0.85em; }
 body.vscode-body pre {
   color: var(--fg);
   background: var(--bg-soft);
