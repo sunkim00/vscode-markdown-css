@@ -3,10 +3,11 @@
  * 사용: 사용자 설정 "markdown.styles": ["https://cdn.jsdelivr.net/gh/sunkim00/vscode-markdown-css@main/warm-ivory.css"]
  * Claude Code 확장 대화 본문에 적용해 둔 Warm Ivory 커스텀 스타일(newLook.css)과 같은 값을 쓴다.
  * - VS Code 테마(라이트/다크/고대비)와 상관없이 라이트로 표시한다.
+ * - 글꼴은 지정하지 않는다: VS Code 기본값(markdown.preview.fontFamily/fontSize, 코드는 editor.fontFamily)을 따른다.
  * - 테마 클래스(.vscode-dark 등)가 붙은 기본 규칙을 이기도록 body.vscode-body 선택자를 쓴다.
  */
 
-/* ---------- 색상·글꼴 ---------- */
+/* ---------- 색상 ---------- */
 html,
 body.vscode-body {
   --fg: #1f1e1d;
@@ -21,8 +22,6 @@ body.vscode-body {
 }
 
 body.vscode-body {
-  font-family: "Malgun Gothic", sans-serif;
-  font-size: 14px;
   line-height: 1.7;
   color: var(--fg);
   word-break: keep-all;
